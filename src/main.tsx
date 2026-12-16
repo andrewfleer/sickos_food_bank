@@ -282,6 +282,18 @@ function App() {
               <div><p className="mb-1 text-[10px] font-bold tracking-[.08em]">YOUR DETAILS</p><h2 className="font-serif text-2xl font-semibold sm:text-[28px]">Where should we send it?</h2></div>
               <span className="pt-2 text-[10px] font-semibold"><b className="text-red-600">*</b> Required</span>
             </div>
+            <p className="pt-4 text-xs">
+              If you have not yet donated, our food drive can be found{' '}
+              <a
+                className="font-semibold underline decoration-2 underline-offset-2"
+                href="https://give.foodgatherers.org/campaigns/48888-sickos-give-back"
+                target="_blank"
+                rel="noreferrer"
+              >
+                here
+              </a>
+              .
+            </p>
 
             <form
               className="pt-1"
