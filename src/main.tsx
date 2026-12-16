@@ -6,7 +6,7 @@ import '@fontsource/fraunces/500.css'
 import '@fontsource/fraunces/500-italic.css'
 import '@fontsource/fraunces/600.css'
 import { createClient, type Session } from '@supabase/supabase-js'
-import { ArrowRight, Check, CheckCircle2, Clock3, LockKeyhole, LogOut, Mail, Upload } from 'lucide-react'
+import { ArrowRight, Check, CheckCircle2, Clock3, LockKeyhole, LogOut, Mail, Upload, XCircle } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -233,6 +233,24 @@ function App() {
     return null
   }
 
+  async function handleReject(id: string): Promise<string | null> {
+    if (!supabase) return 'Supabase is not configured.'
+    const { data, error } = await supabase
+      .from('receipt_submissions')
+      .update({ status: 'rejected' })
+      .eq('id', id)
+      .eq('status', 'pending')
+      .select('id')
+      .maybeSingle()
+    if (error) {
+      console.error('Could not reject receipt', error)
+      return 'Could not reject this submission. Try again.'
+    }
+    if (!data) return 'This submission is no longer pending review.'
+    await refreshQueue()
+    return null
+  }
+
   const isAdmin = session?.user.app_metadata?.role === 'admin'
 
   return (
@@ -340,7 +358,7 @@ function App() {
                 {loadingQueue && <p className="py-8 text-center text-sm font-semibold">Loading submissions…</p>}
                 {!loadingQueue && submissions.length === 0 && !queueMessage && <div className="flex min-h-44 flex-col items-center justify-center gap-2 text-center"><CheckCircle2 size={26} /><strong className="text-sm">All caught up.</strong><span className="text-xs">New submissions will appear here.</span></div>}
                 <div className="divide-y divide-black/20">
-                  {submissions.map((submission) => <ReviewRow key={submission.id} submission={submission} onVerify={handleVerify} />)}
+                  {submissions.map((submission) => <ReviewRow key={submission.id} submission={submission} onVerify={handleVerify} onReject={handleReject} />)}
                 </div>
                 <MessageLine message={queueMessage} />
               </div>
@@ -372,7 +390,11 @@ function MessageLine({ message }: { message: Message }) {
   return <p className={`mt-3 text-xs font-semibold ${message.error ? 'text-red-700' : 'text-green-800'}`} role="status" aria-live="polite">{message.text}</p>
 }
 
-function ReviewRow({ submission, onVerify }: { submission: Submission; onVerify: (id: string, amount: number) => Promise<string | null> }) {
+function ReviewRow({ submission, onVerify, onReject }: {
+  submission: Submission
+  onVerify: (id: string, amount: number) => Promise<string | null>
+  onReject: (id: string) => Promise<string | null>
+}) {
   const [amount, setAmount] = useState('')
   const [message, setMessage] = useState<Message>(null)
   const [saving, setSaving] = useState(false)
@@ -386,6 +408,15 @@ function ReviewRow({ submission, onVerify }: { submission: Submission; onVerify:
     }
     setSaving(true)
     const error = await onVerify(submission.id, enteredAmount)
+    setSaving(false)
+    if (error) setMessage({ text: error, error: true })
+  }
+
+  async function rejectSubmission() {
+    if (!window.confirm('Reject this submission? It will remain in the database but leave the pending review list.')) return
+    setSaving(true)
+    setMessage(null)
+    const error = await onReject(submission.id)
     setSaving(false)
     if (error) setMessage({ text: error, error: true })
   }
@@ -404,6 +435,7 @@ function ReviewRow({ submission, onVerify }: { submission: Submission; onVerify:
       <form className="grid gap-2 sm:grid-cols-2 md:grid-cols-1" onSubmit={submitReview}>
         <label className="grid gap-1.5 text-[10px] font-bold">Eligible receipt total (USD)<input className="h-10 w-full rounded-base border-2 border-border bg-white px-3 text-sm font-normal outline-none focus:ring-2 focus:ring-black focus:ring-offset-2" type="number" min="0" step="0.01" placeholder="0.00" value={amount} onChange={(event) => setAmount(event.currentTarget.value)} required /></label>
         <Button type="submit" disabled={saving} className="w-full self-end"><Check size={15} /> {saving ? 'Saving…' : 'Mark verified'}</Button>
+        <Button type="button" variant="neutral" disabled={saving} onClick={rejectSubmission} className="w-full sm:col-span-2 md:col-span-1"><XCircle size={15} /> Reject</Button>
         {message && <p className={`text-xs font-semibold sm:col-span-2 md:col-span-1 ${message.error ? 'text-red-700' : 'text-green-800'}`} role="alert">{message.text}</p>}
       </form>
     </article>
