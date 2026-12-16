@@ -271,9 +271,15 @@ function App() {
             <p className="mt-4 max-w-lg text-sm leading-6">Send us your receipt and the address where you would like your items mailed. We will review the submission.</p>
             <p className="mt-3 flex items-center gap-2 text-xs font-semibold"><LockKeyhole size={15} /> Your information is kept private and will be deleted after the fundraiser ends.</p>
           </div>
-          <div className="relative z-10 hidden aspect-square w-36 shrink-0 rotate-3 items-center justify-center rounded-full border-2 border-border bg-white shadow-shadow sm:flex">
+          <a
+            className="relative z-10 hidden aspect-square w-36 shrink-0 rotate-3 items-center justify-center rounded-full border-2 border-border bg-white shadow-shadow no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:flex"
+            href="https://give.foodgatherers.org/campaigns/48888-sickos-give-back"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Donate to the Sickos Give Back food drive (opens in a new tab)"
+          >
             <img className="h-28 w-28 object-contain" src="/food-gatherers-logo.png" alt="Food Gatherers" />
-          </div>
+          </a>
         </section>
 
         {view === 'submit' ? (
