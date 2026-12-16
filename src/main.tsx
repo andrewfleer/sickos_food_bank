@@ -334,7 +334,7 @@ function App() {
                   <span className="grid size-10 shrink-0 place-items-center rounded-base border-2 border-border bg-main"><Upload size={18} /></span>
                   <span className="grid gap-1"><strong className="text-xs">{file?.name ?? 'Choose an image to upload'}</strong><small className="text-[10px]">JPG, PNG or WebP · up to 8 MB</small></span>
                   <span className="ml-auto inline-flex items-center gap-1 rounded-base border-2 border-border bg-white px-2.5 py-2 text-[10px] font-bold">Browse <ArrowRight size={13} /></span>
-                  <input ref={fileInput} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleFileChange} required />
+                  <input ref={fileInput} className="sr-only" type="file" name="receipt" accept="image/jpeg,image/png,image/webp" onChange={handleFileChange} required />
                 </label>
                 {fileError && <p className="mt-2 text-xs font-semibold text-red-700" role="alert">{fileError}</p>}
                 {previewUrl && <div className="mt-3 flex items-center gap-3 rounded-base border-2 border-border bg-white p-2"><img className="size-14 rounded border border-black object-cover" src={previewUrl} alt="Selected receipt preview" /><span className="text-xs font-semibold">{file?.name}<small className="mt-1 block font-normal">{((file?.size ?? 0) / (1024 * 1024)).toFixed(2)} MB</small></span></div>}
