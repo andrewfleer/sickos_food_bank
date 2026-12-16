@@ -267,7 +267,7 @@ function App() {
       <main className="mx-auto max-w-5xl px-4 pb-8 sm:px-7">
         <section className="relative flex min-h-64 items-center justify-between gap-5 overflow-hidden py-9 text-white sm:py-11">
           <div className="relative z-10 max-w-2xl">
-            <h1 className="font-serif text-4xl leading-[.98] font-semibold sm:text-5xl">Sickos Give Back<br /><em className="not-italic text-main">supporting our community</em></h1>
+            <h1 className="font-serif text-4xl leading-[.98] font-semibold sm:text-5xl">Sickos Give Back 2026<br /><em className="not-italic text-main">supporting Food Gatherers </em></h1>
             <p className="mt-4 max-w-lg text-sm leading-6">Send us your receipt and the address where you would like your items mailed. We will review the submission.</p>
             <p className="mt-3 flex items-center gap-2 text-xs font-semibold"><LockKeyhole size={15} /> Your information is kept private and will be deleted after the fundraiser ends.</p>
           </div>
